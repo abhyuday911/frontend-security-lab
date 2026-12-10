@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- 🏠 A frame from OUR own site. Its messages are the ones the fixed listener should accept. -->
+<html lang="en">
+<head><meta charset="utf-8" /><title>trusted frame</title>
+<style>body{margin:0;background:#0f2a1f;color:#3ddc97;font:14px system-ui;padding:12px}</style></head>
+<body>
+  <b>🏠 Our own frame</b><br />Every 3s: postMessage(&quot;set-display-name&quot;, &quot;noob_trader ✓&quot;) to my parent, naming its origin.
+  <script>
+    // When sending, name the exact target origin instead of "*", so the message can't go to the wrong page.
+    const send = () => window.parent.postMessage({ type: "set-display-name", name: "noob_trader ✓ (our frame)" }, location.origin);
+    send();
+    setInterval(send, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- 🎣 Where the tabnabbing attack sends your original tab. A demo: it has no inputs and collects nothing. -->
+<html lang="en">
+<head><meta charset="utf-8" /><title>Session expired (attacker demo)</title>
+<style>
+  body{margin:0;background:#0b0c0f;color:#e8eaee;font:16px system-ui;display:grid;place-items:center;min-height:100vh}
+  .box{max-width:520px;background:#2a1216;border:2px solid #ff5d6c;border-radius:14px;padding:28px}
+  h1{color:#ff5d6c;margin-top:0}
+</style></head>
+<body>
+  <div class="box">
+    <h1>🎣 This tab was hijacked</h1>
+    <p>You opened a link in a NEW tab. That page used <code>window.opener</code> to replace THIS tab, the lab tab you came from.</p>
+    <p>A real attacker would show a perfect copy of your app's &quot;Session expired, log in again&quot; screen here, and you'd type your password into it.</p>
+    <p><b>Fix:</b> <code>rel=&quot;noopener noreferrer&quot;</code> on links, and a <code>Cross-Origin-Opener-Policy</code> header.</p>
+    <p>Press <b>Back</b> to return to the lab.</p>
+  </div>
+</body>
+</html>
